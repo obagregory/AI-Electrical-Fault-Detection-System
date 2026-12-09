@@ -136,16 +136,104 @@ which maintains the corresponding alert output.
 
 ## Experimental Results
 
-The original project reported a classification accuracy
-of 95.83% across 48 evaluation samples.
 
-This corresponds to 46 correct classifications out of
-48, based on the reported evaluation figures.
+## Experimental Setup
 
-The original training dataset and model training
-script have not been recovered. Therefore, this
-result has not been independently reproduced using
-the reconstructed training implementation.
+The prototype was developed and evaluated in a controlled
+low-voltage laboratory environment using an ESP32,
+a 30 V DC bench power supply, a terminal block,
+an oscilloscope and a breadboard-based monitoring circuit.
+
+![Hardware Prototype](images/hardware_setup.jpg)
+
+*Figure 1: Physical hardware prototype and laboratory test setup.*
+
+## Hardware-Software Integration
+
+The ESP32 acquires analogue measurements and communicates
+with MATLAB through a 115200-baud serial connection.
+MATLAB processes the measurements and returns classification
+commands to the ESP32 for visual and audible alerts.
+
+![ESP32 MATLAB Integration](images/esp32_matlab_integration.png)
+
+*Figure 2: Arduino IDE and MATLAB during system development and testing.*
+
+## Live Fault Detection Results
+
+### Normal / Slight Fault
+
+![Normal Condition](images/normal_condition.png)
+
+*Figure 3: Signal measurements classified as normal or slight fault.*
+
+### Moderate Fault
+
+![Moderate Fault](images/moderate_fault.png)
+
+*Figure 4: Increased signal variability associated with a moderate fault.*
+
+### Severe Fault
+
+![Severe Fault](images/severe_fault.png)
+
+*Figure 5: Significant signal fluctuations and severe fault classification.*
+
+### No Signal / Sensor Error
+
+![No Signal](images/no_signal.png)
+
+*Figure 6: Zero-valued ADC measurements triggering the no-signal status.*
+
+## Statistical Feature Comparison
+
+The following measurements were extracted from the
+original MATLAB live testing screenshots.
+
+| Condition | RMS | Standard Deviation | Peak |
+|---|---:|---:|---:|
+| Normal / Slight Fault | 3084.9 | 3.9 | 3093 |
+| Moderate Fault | 3080.2 | 6.4 | 3089 |
+| Severe Fault | 3071.8 | 12.8 | 3089 |
+| No Signal | 0 | 0 | 0 |
+
+All measurements are expressed in ADC counts.
+
+The illustrated fault conditions demonstrate increasing
+signal variability as fault severity increases.
+These are individual experimental examples and do not
+establish general performance across all fault conditions.
+
+## Model Evaluation
+
+The original three-class classification model achieved
+a reported accuracy of **95.83%** across 48 evaluation samples.
+
+![Confusion Matrix](images/confusion_matrix.png)
+
+*Figure 7: Original MATLAB three-class confusion matrix.*
+
+| Evaluation Metric | Result |
+|---|---:|
+| Total evaluation samples | 48 |
+| Correct classifications | 46 |
+| Incorrect classifications | 2 |
+| Overall accuracy | 95.83% |
+| Normal class recall | 95.83% |
+| Moderate class recall | 100% |
+| Severe class recall | 91.67% |
+
+The original confusion matrix supports the reported
+classification accuracy.
+
+However, the original training dataset and training script
+have not been recovered. The reconstructed training code
+provided in this repository has not independently
+reproduced these experimental results.
+
+
+## Repository Structure
+
 
 ## Repository Structure
 
@@ -155,8 +243,16 @@ the reconstructed training implementation.
   - Data_Collection.m
   - Model_Training.m
   - Live_Fault_Detection.m
+- images/
+  - hardware_setup.jpg
+  - esp32_matlab_integration.png
+  - normal_condition.png
+  - moderate_fault.png
+  - severe_fault.png
+  - no_signal.png
+  - confusion_matrix.png
 - README.md
-- Original project images
+
 
 ## Source Code
 
